@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -10,12 +10,12 @@ export default function AboutPage() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
       <Link href="/" className="text-sm text-brand-purple hover:underline mb-6 inline-block">
-        ← Back to Home
+        ? Back to Home
       </Link>
       <h1 className="mt-2 text-3xl font-extrabold text-brand-purple">About My Side Hustle Tax</h1>
       <p className="mt-6 text-lg text-gray-700">
         My Side Hustle Tax was created to cut through the confusion of self-employment taxes. 
-        No jargon, no scare tactics — just clear, actionable guidance for people who drive for Uber, 
+        No jargon, no scare tactics � just clear, actionable guidance for people who drive for Uber, 
         deliver for DoorDash, freelance, or run any side hustle.
       </p>
       <section className="mt-8">
