@@ -2,42 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About My Side Hustle Tax | Plain-English Tax Help",
-  description: "Learn about our mission to simplify taxes for gig workers and side hustlers.",
+  title: "About | GigTaxKit",
+  description:
+    "Who writes GigTaxKit and why: a teacher making US tax tools plain-English for gig workers and side hustlers.",
 };
 
-export default function AboutPage() {
+export default function About() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/" className="text-sm text-brand-purple hover:underline mb-6 inline-block">
-        ? Back to Home
-      </Link>
-      <h1 className="mt-2 text-3xl font-extrabold text-brand-purple">About My Side Hustle Tax</h1>
-      <p className="mt-6 text-lg text-gray-700">
-        My Side Hustle Tax was created to cut through the confusion of self-employment taxes. 
-        No jargon, no scare tactics — just clear, actionable guidance for people who drive for Uber, 
-        deliver for DoorDash, freelance, or run any side hustle.
+    <div className="mx-auto max-w-2xl px-4 py-10">
+      <h1 className="text-3xl font-extrabold text-[#2B27AB]">
+        About GigTaxKit
+      </h1>
+      <p className="mt-6">
+        Hi, I&apos;m Sammy - a teacher and mentor. I spend my days explaining
+        complicated things in plain English, and taxes are just another one of
+        those things.
       </p>
-      <section className="mt-8">
-        <h2 className="text-xl font-bold text-gray-900">Who We Are</h2>
-        <p className="mt-3 text-gray-700">
-          Run by Sammy, a teacher, mentor, and longtime resident of Roysambu, Nairobi. 
-          Understanding your taxes shouldn&apos;t require a degree in accounting.
-        </p>
-      </section>
-      <section className="mt-8">
-        <h2 className="text-xl font-bold text-gray-900">Our Mission</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-6 text-gray-700">
-          <li>Explain complex tax rules in plain English</li>
-          <li>Compare tax software honestly, highlighting real trade-offs</li>
-          <li>Help you maximize deductions (especially mileage)</li>
-          <li>Save you time and money during tax season</li>
-        </ul>
-      </section>
-      <section className="mt-8 rounded-xl border-l-4 border-brand-teal bg-gray-50 p-5">
-        <h2 className="font-bold text-brand-purple">Get in Touch</h2>
-        <p className="mt-2 text-gray-700">Email: <a href="mailto:hello@mysidehustletax.com" className="text-brand-purple underline">hello@mysidehustletax.com</a></p>
-      </section>
-    </article>
+      <p className="mt-4">
+        GigTaxKit exists because gig workers and side hustlers deserve clear
+        answers, not upsells. Every guide is written the way I would explain it
+        to a student: what the rule is, why it matters, and what to do next.
+      </p>
+      <p className="mt-4">
+        We compare the tools we recommend and say plainly when a cheaper option
+        is the better choice. Some links are affiliate links - they keep this
+        site free at no extra cost to you. Read our{" "}
+        <Link href="/disclosure" className="text-[#2B27AB] underline">
+          full disclosure
+        </Link>
+        .
+      </p>
+      <p className="mt-4 text-sm italic text-gray-500">
+        We are educators, not tax professionals. Content is educational;
+        consult a CPA for advice about your specific situation.
+      </p>
+    </div>
   );
 }
