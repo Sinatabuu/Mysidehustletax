@@ -11,12 +11,20 @@ export const metadata: Metadata = {
     "Plain-English tax software comparisons and a live 2026 mileage deduction calculator for Uber drivers, DoorDash couriers, freelancers and side hustlers.",
 };
 
-const OFFICIAL: Record<string, string> = {
-  freetaxusa: "https://www.freetaxusa.com/",
-  turbotax: "https://turbotax.intuit.com/",
-  taxslayer: "https://www.taxslayer.com/",
-  hrblock: "https://www.hrblock.com/",
+const officialFor = (name: string) => {
+  const n = name.toLowerCase();
+  if (n.includes("freetaxusa")) return "https://www.freetaxusa.com/";
+  if (n.includes("turbotax")) return "https://turbotax.intuit.com/";
+  if (n.includes("taxslayer")) return "https://www.taxslayer.com/";
+  if (n.includes("h&r") || n.includes("hrblock") || n.includes("block"))
+    return "https://www.hrblock.com/";
+  return "https://www.irs.gov/freefile";
 };
+
+const hrefFor = (p: { name: string; affiliateUrl: string }) =>
+  p.affiliateUrl && p.affiliateUrl !== "#" ? p.affiliateUrl : officialFor(p.name);
+
+const isBestValue = (name: string) => name.toLowerCase().includes("freetaxusa");
 
 const RULES = [
   {
@@ -203,12 +211,12 @@ export default function Home() {
                 <div
                   key={p.id}
                   className={`relative flex flex-col rounded-2xl border bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg ${
-                    p.id === "freetaxusa"
+                    isBestValue(p.name)
                       ? "border-2 border-money ring-4 ring-money/10"
                       : "border-line"
                   }`}
                 >
-                  {p.id === "freetaxusa" && (
+                  {isBestValue(p.name) && (
                     <span className="absolute -top-3 left-5 rounded-full bg-money px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                       Best value
                     </span>
@@ -229,10 +237,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <div className="mt-5">
-                    <AffiliateButton
-                      href={p.affiliateUrl !== "#" ? p.affiliateUrl : OFFICIAL[p.id]}
-                      label="Check price"
-                    />
+                    <AffiliateButton href={hrefFor(p)} label="Check price" />
                   </div>
                 </div>
               ))}

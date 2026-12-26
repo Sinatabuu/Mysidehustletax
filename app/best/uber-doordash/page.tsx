@@ -1,94 +1,290 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AffiliateButton from "@/components/AffiliateButton";
-import ComparisonTable from "@/components/ComparisonTable";
 import { products } from "@/data/products";
+import AffiliateButton from "@/components/AffiliateButton";
+import MileageCalculator from "@/components/MileageCalculator";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Best Tax Software for Uber & DoorDash Drivers (2027) | My Side Hustle Tax",
-  description: "Plain-English guide to filing gig-work taxes: which software fits your budget, mileage rates, and the $400 rule.",
+  title: "Best Tax Software for Uber & DoorDash Drivers (2027) | GigTaxKit",
+  description:
+    "A teacher's plain-English guide to filing 2026 gig-work taxes: which software fits your budget, the mid-year mileage rate change, and the $400 rule.",
 };
 
-const byId = (id: string) => products.find((p) => p.id === id);
+const officialFor = (name: string) => {
+  const n = name.toLowerCase();
+  if (n.includes("freetaxusa")) return "https://www.freetaxusa.com/";
+  if (n.includes("turbotax")) return "https://turbotax.intuit.com/";
+  if (n.includes("taxslayer")) return "https://www.taxslayer.com/";
+  if (n.includes("h&r") || n.includes("hrblock") || n.includes("block"))
+    return "https://www.hrblock.com/";
+  return "https://www.irs.gov/freefile";
+};
+
+const hrefFor = (p: { name: string; affiliateUrl: string }) =>
+  p.affiliateUrl && p.affiliateUrl !== "#" ? p.affiliateUrl : officialFor(p.name);
+
+const reviewFor = (name: string) => {
+  const n = name.toLowerCase();
+  if (n.includes("freetaxusa"))
+    return {
+      verdict: "Best for most drivers",
+      body: "Free federal filing that actually includes Schedule C - the form gig drivers need. Answer questions on screen, claim your mileage deduction, and file without paying a cent for federal. The trade-off: no live phone hand-holding, and state returns cost a small fee. If you are comfortable reading plain instructions, this is the value pick.",
+      label: "Try FreeTaxUSA free",
+      best: true,
+    };
+  if (n.includes("turbotax"))
+    return {
+      verdict: "Best guidance",
+      body: "The interview-style flow is the calmest first filing experience, and its expense finder is built for gig work. If tax forms make you anxious, the hand-holding may be worth it. The trade-off: it is the most expensive option by far, and you should watch for upsells at checkout.",
+      label: "Check TurboTax price",
+      best: false,
+    };
+  if (n.includes("taxslayer"))
+    return {
+      verdict: "Best middle ground",
+      body: "A low flat price with full self-employment support. Less guidance than TurboTax, more structure than a spreadsheet. A good fit if you have filed once before and just need Schedule C handled correctly without paying premium prices.",
+      label: "Check TaxSlayer price",
+      best: false,
+    };
+  if (n.includes("h&r") || n.includes("hrblock") || n.includes("block"))
+    return {
+      verdict: "Best human backup",
+      body: "Solid online self-employment tier with a unique advantage: physical offices. If you get stuck, you can talk to a real person in your neighborhood. The trade-off: the online self-employed tier costs more than the budget options, so you are paying for that safety net.",
+      label: "Check H&R Block price",
+      best: false,
+    };
+  return {
+    verdict: "Worth a look",
+    body: "Compare this option against your budget and filing needs. Confirm current features, state filing fees and self-employment support on the provider's official site before you buy.",
+    label: "Check price",
+    best: false,
+  };
+};
+
+const FAQS = [
+  {
+    q: "I earned under $20,000 and got no 1099. Do I still file?",
+    a: "If your net gig profit is $400 or more, yes. No form is required for the income to be taxable - the reporting threshold only decides whether the platform sends paperwork.",
+  },
+  {
+    q: "Do I pay the 15.3% on everything I earned?",
+    a: "No - on your profit after deductions. That is why tracking miles matters so much: the mileage deduction can erase thousands of dollars of taxable profit.",
+  },
+  {
+    q: "Which miles count as business miles?",
+    a: "Miles driven while working: trips with passengers, deliveries, and driving between gigs. Your commute from home to your regular workplace does not count. Keep a log with dates, miles and purpose.",
+  },
+  {
+    q: "When are quarterly estimated taxes due?",
+    a: "Typically April 15, June 15, September 15 and January 15. If you expect to owe $1,000 or more for the year, plan for these payments to avoid penalties.",
+  },
+];
 
 export default function UberDoorDashGuide() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10">
-      <div className="rounded-lg bg-brand-purple/5 border-l-4 border-brand-purple p-4 text-sm text-gray-700 mb-8">
-        <p><strong>Transparency:</strong> We may earn a commission from links on this page at no extra cost to you. This never influences our rankings. <Link href="/disclosure" className="text-brand-purple underline font-medium">Read full disclosure</Link></p>
-      </div>
-
-      <h1 className="text-4xl font-extrabold text-brand-purple leading-tight">Best Tax Software for Uber &amp; DoorDash Drivers (2027)</h1>
-      <div className="mt-4 flex items-center gap-3 text-sm text-gray-500">
-        <span>Updated December 2026</span><span className="w-1 h-1 rounded-full bg-gray-300"></span><span>By Sammy, Teacher &amp; Mentor</span>
-      </div>
-
-      <p className="mt-8 text-xl text-gray-700 leading-relaxed">
-        Driving for Uber or delivering for DoorDash means nobody withholds taxes from your pay — <strong>you are the payroll department now.</strong> The right software handles Schedule C and Schedule SE for you, and your biggest deduction — miles — is worth real money this year.
-      </p>
-
-      <div className="mt-10 rounded-xl border border-brand-teal/30 bg-gradient-to-br from-white to-brand-teal/5 p-6 shadow-sm">
-        <h2 className="text-lg font-bold text-brand-purple">⚡ Quick Answer</h2>
-        <ul className="mt-4 space-y-3 text-gray-700">
-          <li className="flex gap-3"><span className="font-bold text-brand-purple min-w-[140px]">Tightest Budget:</span><span><strong>FreeTaxUSA</strong> — free federal filing with Schedule C.</span></li>
-          <li className="flex gap-3"><span className="font-bold text-brand-purple min-w-[140px]">Most Hand-Holding:</span><span><strong>TurboTax Self-Employed</strong> — best guided experience.</span></li>
-          <li className="flex gap-3"><span className="font-bold text-brand-purple min-w-[140px]">Middle Ground:</span><span><strong>TaxSlayer Self-Employed</strong> — low flat price, full support.</span></li>
-        </ul>
-      </div>
-
-      <h2 className="mt-12 text-2xl font-bold text-brand-purple">The Comparison at a Glance</h2>
-      <div className="mt-4"><ComparisonTable /></div>
-
-      <h2 className="mt-12 text-2xl font-bold text-brand-purple">Our Picks, With Honest Trade-offs</h2>
-      {[
-        { id: "freetaxusa", rank: 1, badge: "Best for Most Drivers", highlight: "Free federal filing that actually includes Schedule C", cta: "Try FreeTaxUSA Free" },
-        { id: "turbotax", rank: 2, badge: "Best Guidance", highlight: "Interview-style flow is the calmest first-filing experience", cta: "Check TurboTax Price" },
-        { id: "taxslayer", rank: 3, badge: "Best Middle Ground", highlight: "Low flat price with full self-employment support", cta: "Check TaxSlayer Price" },
-      ].map((product) => {
-        const data = byId(product.id);
-        if (!data) return null;
-        return (
-          <section key={product.id} className="mt-8 rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-            <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 flex items-center justify-between flex-wrap gap-3">
-              <div>
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-teal bg-brand-teal/10 px-2 py-1 rounded mb-2">#{product.rank} Pick · {product.badge}</span>
-                <h3 className="text-xl font-bold text-brand-purple">{data.name}</h3>
-                <p className="text-sm text-gray-600 mt-1">{data.price} · {data.bestFor}</p>
-              </div>
-              <AffiliateButton href={data.affiliateUrl} label={product.cta} />
-            </div>
-            <div className="px-6 py-5">
-              <p className="text-gray-700 leading-relaxed">{product.highlight}. The trade-off:{" "}
-                {product.id === "freetaxusa" && "no live phone hand-holding, and state returns cost a small fee."}
-                {product.id === "turbotax" && "it is the most expensive option by far, and watch for upsells at checkout."}
-                {product.id === "taxslayer" && "less guidance than TurboTax, more structure than a spreadsheet."}
-              </p>
-              <div className="mt-4">
-                <h4 className="text-sm font-bold text-gray-900 mb-2">Why We Recommend It:</h4>
-                <ul className="space-y-1.5">
-                  {data.pros.map((pro, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                      <span className="text-brand-teal mt-0.5">✓</span>{pro}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      <div className="mt-10 rounded-xl bg-gradient-to-r from-brand-purple to-[#1e1b8a] p-6 text-white text-center">
-        <h3 className="text-xl font-bold">Bottom Line</h3>
-        <p className="mt-2 text-white/90 max-w-2xl mx-auto">
-          Most drivers should start with FreeTaxUSA and keep a mileage log from day one. Pay for TurboTax only if you want the guided experience. Prices change during filing season — always confirm on the provider&apos;s site.
+    <div className="mx-auto max-w-5xl px-4 py-14">
+      <div className="mx-auto max-w-3xl">
+        <Link
+          href="/"
+          className="text-sm font-semibold text-brand-teal-deep underline-offset-4 hover:underline"
+        >
+          &larr; Back to home
+        </Link>
+        <p className="mt-4 text-xs italic text-gray-500">
+          We may earn a commission from links on this page, at no extra cost to
+          you. It never changes our rankings.
         </p>
-        <div className="mt-4">
-          <AffiliateButton href={byId("freetaxusa")?.affiliateUrl || "#"} label="Start Filing for Free →" className="bg-white text-brand-purple hover:bg-gray-100" />
+        <h1 className="mt-3 text-4xl font-extrabold leading-tight text-brand-ink">
+          Best Tax Software for Uber &amp; DoorDash Drivers (2027)
+        </h1>
+        <p className="mt-3 text-sm text-gray-500">
+          Updated December 2026 &middot; By Sammy, teacher &amp; mentor &middot; 8 min read
+        </p>
+        <p className="mt-6 text-lg leading-relaxed text-gray-700">
+          Driving for Uber or delivering for DoorDash means nobody withholds
+          taxes from your pay - you are the payroll department now. The good
+          news: the right software handles the scary forms (Schedule C and
+          Schedule SE) for you, and the biggest deduction - your miles - is
+          worth real money this year.
+        </p>
+
+        <div className="receipt mt-8 rounded-2xl p-6">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-brand-purple">
+            Quick answer
+          </h2>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <strong className="text-money">Tightest budget:</strong>{" "}
+              FreeTaxUSA - free federal filing, even with self-employment income.
+            </li>
+            <li>
+              <strong className="text-brand-purple">Most hand-holding:</strong>{" "}
+              TurboTax Self-Employed - best guided experience, highest price.
+            </li>
+            <li>
+              <strong className="text-brand-teal-deep">Middle ground:</strong>{" "}
+              TaxSlayer Self-Employed - low flat price, full Schedule C support.
+            </li>
+          </ul>
         </div>
       </div>
 
-      <p className="mt-8 text-xs italic text-gray-500 text-center">Educational content, not tax advice. Consult a CPA for your specific situation.</p>
-    </article>
+      <Reveal className="mx-auto mt-14 max-w-3xl">
+        <h2 className="text-3xl font-extrabold text-brand-ink">
+          Why gig taxes are different (in plain English)
+        </h2>
+        <ol className="mt-6 space-y-5">
+          <li className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+            <h3 className="font-bold text-brand-teal-deep">
+              1. No form does not mean no tax
+            </h3>
+            <p className="mt-2 text-gray-600">
+              Platforms only send a 1099-K if you earned over $20,000 with more
+              than 200 transactions. Earned less? You still owe tax on every
+              dollar - the threshold is about paperwork, not liability.{" "}
+              <a
+                href="https://www.irs.gov/newsroom/filing-tips-and-updates-for-gig-economy-workers"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-brand-purple underline"
+              >
+                IRS gig-worker guidance
+              </a>
+            </p>
+          </li>
+          <li className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+            <h3 className="font-bold text-brand-purple">2. The $400 rule</h3>
+            <p className="mt-2 text-gray-600">
+              If your net gig profit is $400 or more, you must file and pay
+              self-employment tax (about 15.3% for Social Security and
+              Medicare) on top of regular income tax.{" "}
+              <a
+                href="https://www.irs.gov/businesses/small-businesses-self-employed/manage-taxes-for-your-gig-work"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-brand-purple underline"
+              >
+                IRS: manage taxes for gig work
+              </a>
+            </p>
+          </li>
+          <li className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+            <h3 className="font-bold text-money">3. Deductions are your friend</h3>
+            <p className="mt-2 text-gray-600">
+              Every legitimate business expense - miles, phone mount, insulated
+              bags, a share of your phone bill - lowers the profit you are
+              taxed on. Track them from day one.
+            </p>
+          </li>
+        </ol>
+      </Reveal>
+
+      <Reveal className="mt-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-extrabold text-brand-ink">
+            The 2026 mileage twist most drivers will miss
+          </h2>
+          <p className="mt-4 leading-relaxed text-gray-700">
+            The IRS changed the business mileage rate <em>mid-year</em> in
+            2026: <strong>72.5 cents per mile from January 1 to June 30</strong>,
+            then <strong>76 cents per mile from July 1 onward</strong>. When you
+            file in 2027, split your miles into two buckets. At 20,000 business
+            miles, this deduction is worth roughly $15,000 off your taxable
+            profit - do not skip it. Confirm final numbers on the{" "}
+            <a
+              href="https://www.irs.gov/tax-professionals/standard-mileage-rates"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-brand-purple underline"
+            >
+              official IRS mileage page
+            </a>
+            .
+          </p>
+        </div>
+        <div className="mt-8">
+          <MileageCalculator />
+        </div>
+      </Reveal>
+
+      <Reveal className="mx-auto mt-14 max-w-3xl">
+        <h2 className="text-3xl font-extrabold text-brand-ink">
+          Our picks, with honest trade-offs
+        </h2>
+        <div className="mt-8 space-y-6">
+          {products.map((p, i) => {
+            const r = reviewFor(p.name);
+            return (
+              <section
+                key={p.id}
+                className={`rounded-2xl border bg-white p-6 shadow-sm ${
+                  r.best
+                    ? "border-2 border-money ring-4 ring-money/10"
+                    : "border-line"
+                }`}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-xl font-bold text-brand-ink">
+                    {i + 1}. {p.name}
+                  </h3>
+                  <span className="rounded-full bg-paper-warm px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-teal-deep">
+                    {r.verdict}
+                  </span>
+                </div>
+                <p className="mt-2 font-mono text-sm font-bold text-brand-purple">
+                  {p.price} &middot; {p.bestFor}
+                </p>
+                <p className="mt-3 leading-relaxed text-gray-600">{r.body}</p>
+                <ul className="mt-4 space-y-1.5 text-sm text-gray-600">
+                  {p.pros.map((pro) => (
+                    <li key={pro} className="flex gap-2">
+                      <span className="font-bold text-money">+</span>
+                      {pro}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5">
+                  <AffiliateButton href={hrefFor(p)} label={r.label} />
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </Reveal>
+
+      <Reveal className="mx-auto mt-14 max-w-3xl">
+        <h2 className="text-3xl font-extrabold text-brand-ink">FAQ</h2>
+        <div className="mt-6 space-y-4">
+          {FAQS.map((f) => (
+            <details
+              key={f.q}
+              className="faq rounded-xl border border-line bg-white p-5 shadow-sm"
+            >
+              <summary className="flex cursor-pointer items-center justify-between gap-4 font-bold text-brand-ink">
+                {f.q}
+                <span className="faq-icon shrink-0 font-mono text-xl font-bold text-brand-purple">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-gray-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div className="mt-10 rounded-2xl bg-paper-warm p-6">
+          <p className="leading-relaxed text-gray-700">
+            <strong className="text-brand-ink">Bottom line:</strong> most drivers
+            should start with FreeTaxUSA and keep a mileage log from day one.
+            Pay for TurboTax only if you want the guided experience. Prices
+            change during filing season - always confirm on the provider&apos;s
+            site.
+          </p>
+        </div>
+        <p className="mt-6 text-xs italic text-gray-500">
+          Educational content, not tax advice. Consult a CPA for your situation.
+        </p>
+      </Reveal>
+    </div>
   );
 }
