@@ -1,0 +1,37 @@
+import type { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = "https://mysidehustletax.com";
+  return [
+    {
+      url: base,
+      lastModified: "2026-12-27",
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${base}/best/uber-doordash`,
+      lastModified: "2026-12-27",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${base}/compare/freetaxusa-vs-turbotax`,
+      lastModified: "2026-12-27",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${base}/about`,
+      lastModified: "2026-12-27",
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${base}/disclosure`,
+      lastModified: "2026-12-27",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+  ];
+}
