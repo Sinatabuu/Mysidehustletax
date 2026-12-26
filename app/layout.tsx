@@ -62,15 +62,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               on the provider&apos;s site. Educational content, not tax advice.
             </p>
             <div className="mt-4 flex justify-center gap-5 font-semibold">
-              <Link href="/about" className="text-brand-teal-deep hover:underline">
-                About
-              </Link>
-              <Link href="/disclosure" className="text-brand-teal-deep hover:underline">
-                Full disclosure
-              </Link>
-              <Link href="/best/uber-doordash" className="text-brand-teal-deep hover:underline">
-                Driver guide
-              </Link>
+              <Link href="/about" className="text-brand-teal-deep hover:underline">About</Link>
+              <Link href="/disclosure" className="text-brand-teal-deep hover:underline">Full disclosure</Link>
+              <Link href="/best/uber-doordash" className="text-brand-teal-deep hover:underline">Driver guide</Link>
             </div>
           </div>
         </footer>

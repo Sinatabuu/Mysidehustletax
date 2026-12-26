@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { products } from "@/data/products";
 import AffiliateButton from "@/components/AffiliateButton";
@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   title: "Stop Overpaying Taxes on Your Side Hustle | GigTaxKit",
   description:
     "Plain-English tax software comparisons and a live 2026 mileage deduction calculator for Uber drivers, DoorDash couriers, freelancers and side hustlers.",
+};
+
+const OFFICIAL: Record<string, string> = {
+  freetaxusa: "https://www.freetaxusa.com/",
+  turbotax: "https://turbotax.intuit.com/",
+  taxslayer: "https://www.taxslayer.com/",
+  hrblock: "https://www.hrblock.com/",
 };
 
 const RULES = [
@@ -54,12 +61,21 @@ const FAQS = [
   },
 ];
 
+const STATS = [
+  { big: <>72.5&cent; &rarr; 76&cent;</>, small: "2026 mileage rate changed mid-year" },
+  { big: <>$400</>, small: "net profit triggers filing" },
+  { big: <>$0</>, small: "federal filing with Schedule C exists" },
+];
+
 export default function Home() {
   return (
     <div>
       <section className="hero-mesh relative overflow-hidden text-white">
         <div className="animate-glow pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-brand-purple/50 blur-3xl" />
-        <div className="animate-glow pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-brand-teal/25 blur-3xl" style={{ animationDelay: "-7s" }} />
+        <div
+          className="animate-glow pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-brand-teal/25 blur-3xl"
+          style={{ animationDelay: "-7s" }}
+        />
         <div className="grain" />
 
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:pt-24">
@@ -104,19 +120,12 @@ export default function Home() {
             className="animate-rise mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3"
             style={{ animationDelay: "0.45s" }}
           >
-            {[
-              { big: "72.5&cent; &rarr; 76&cent;", small: "2026 mileage rate changed mid-year" },
-              { big: "$400", small: "net profit triggers filing" },
-              { big: "$0", small: "federal filing with Schedule C exists" },
-            ].map((s) => (
+            {STATS.map((s) => (
               <div
                 key={s.small}
                 className="rounded-xl border border-white/15 bg-white/5 px-4 py-4 backdrop-blur-sm"
               >
-                <p
-                  className="font-mono text-2xl font-extrabold text-brand-teal"
-                  dangerouslySetInnerHTML={{ __html: s.big }}
-                />
+                <p className="font-mono text-2xl font-extrabold text-brand-teal">{s.big}</p>
                 <p className="mt-1 text-xs text-white/70">{s.small}</p>
               </div>
             ))}
@@ -208,7 +217,6 @@ export default function Home() {
                     {p.bestFor}
                   </p>
                   <h3 className="mt-2 text-lg font-bold text-brand-ink">{p.name}</h3>
-                  <p className="mt-1 text-sm text-gray-600">{p.tagline}</p>
                   <p className="mt-4 font-mono text-xl font-extrabold text-brand-purple">
                     {p.price}
                   </p>
@@ -221,7 +229,10 @@ export default function Home() {
                     ))}
                   </ul>
                   <div className="mt-5">
-                    <AffiliateButton href={p.affiliateUrl} />
+                    <AffiliateButton
+                      href={p.affiliateUrl !== "#" ? p.affiliateUrl : OFFICIAL[p.id]}
+                      label="Check price"
+                    />
                   </div>
                 </div>
               ))}
