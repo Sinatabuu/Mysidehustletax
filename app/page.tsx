@@ -252,6 +252,69 @@ export default function Home() {
         </div>
       </section>
 
+            <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+        <Reveal>
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-teal-deep">
+            Keep reading
+          </p>
+          <h2 className="mt-2 text-3xl font-extrabold text-brand-ink sm:text-4xl">
+            Free guides &amp; comparisons
+          </h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <Link
+              href="/best/uber-doordash"
+              className="group rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+            >
+              <p className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep">
+                Driver guide
+              </p>
+              <h3 className="mt-2 text-lg font-bold text-brand-ink group-hover:text-brand-purple">
+                Best tax software for Uber &amp; DoorDash
+              </h3>
+              <p className="mt-2 text-sm text-gray-600">
+                The full 2027 breakdown, including the mid-year mileage change.
+              </p>
+              <span className="mt-4 inline-block font-semibold text-brand-purple">
+                Read &rarr;
+              </span>
+            </Link>
+            <Link
+              href="/compare/freetaxusa-vs-turbotax"
+              className="group rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+            >
+              <p className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep">
+                Head to head
+              </p>
+              <h3 className="mt-2 text-lg font-bold text-brand-ink group-hover:text-brand-purple">
+                FreeTaxUSA vs TurboTax
+              </h3>
+              <p className="mt-2 text-sm text-gray-600">
+                Is the premium worth it? Same refund, different guidance.
+              </p>
+              <span className="mt-4 inline-block font-semibold text-brand-purple">
+                Compare &rarr;
+              </span>
+            </Link>
+            <Link
+              href="/guides/cheapest-way-to-file-1099-nec"
+              className="group rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+            >
+              <p className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep">
+                Budget filing
+              </p>
+              <h3 className="mt-2 text-lg font-bold text-brand-ink group-hover:text-brand-purple">
+                Cheapest way to file 1099-NEC income
+              </h3>
+              <p className="mt-2 text-sm text-gray-600">
+                File self-employment income for $0 federal, step by step.
+              </p>
+              <span className="mt-4 inline-block font-semibold text-brand-purple">
+                Read &rarr;
+              </span>
+            </Link>
+          </div>
+        </Reveal>
+      </section>
       <section id="faq" className="scroll-mt-24 border-y border-line bg-paper-warm">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:py-20">
           <Reveal>

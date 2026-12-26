@@ -22,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${base}/guides/cheapest-way-to-file-1099-nec`,
+      lastModified: "2026-12-27",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${base}/about`,
       lastModified: "2026-12-27",
       changeFrequency: "yearly",
