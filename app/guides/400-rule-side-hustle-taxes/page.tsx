@@ -196,6 +196,9 @@ export default function FortyDollarRule() {
         </div>
 
         <div className="mt-10 flex flex-wrap gap-4">
+          <Link href="/guides/gig-worker-deductions-checklist" className="font-semibold text-brand-purple underline-offset-4 hover:underline">
+            Gig worker deductions checklist &rarr;
+          </Link>
           <Link href="/guides/cheapest-way-to-file-1099-nec" className="font-semibold text-brand-purple underline-offset-4 hover:underline">
             Cheapest way to file &rarr;
           </Link>
