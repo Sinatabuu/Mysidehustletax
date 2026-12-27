@@ -4,6 +4,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://mysidehustletax.com";
   return [
     { url: base, lastModified: "2026-12-27", changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/resources`, lastModified: "2026-12-27", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/tools/side-hustle-tax-estimator`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/best/uber-doordash`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/compare/freetaxusa-vs-turbotax`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.9 },

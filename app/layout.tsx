@@ -15,6 +15,7 @@ const NAV = [
   { href: "/#compare", label: "Compare" },
   { href: "/#rules", label: "The Rules" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/resources", label: "Library" },
 ];
 
 export default function RootLayout({ children }: { children: ReactNode }) {
