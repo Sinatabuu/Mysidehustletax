@@ -234,6 +234,9 @@ export default function Cheapest1099Nec() {
         </div>
 
         <div className="mt-10 flex flex-wrap gap-4">
+          <Link href="/reviews/turbotax-self-employed" className="font-semibold text-brand-purple underline-offset-4 hover:underline">
+            TurboTax Self-Employed review &rarr;
+          </Link>
           <Link
             href="/best/uber-doordash"
             className="font-semibold text-brand-purple underline-offset-4 hover:underline"
