@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/guides/cheapest-way-to-file-1099-nec`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/guides/400-rule-side-hustle-taxes`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/guides/gig-worker-deductions-checklist`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/guides/quarterly-estimated-taxes-side-hustle`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/about`, lastModified: "2026-12-27", changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/disclosure`, lastModified: "2026-12-27", changeFrequency: "yearly", priority: 0.3 },
   ];
