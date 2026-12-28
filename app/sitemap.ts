@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/resources`, lastModified: "2026-12-27", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/tools/side-hustle-tax-estimator`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/tools/mileage-log`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/tools/pin-studio`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/best/uber-doordash`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/compare/freetaxusa-vs-turbotax`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/reviews/turbotax-self-employed`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.8 },
