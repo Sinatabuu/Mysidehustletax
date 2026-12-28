@@ -36,7 +36,7 @@ const FAQS = [
   { q: "I earned under $20,000 and got no 1099. Do I still file?", a: "If your net gig profit is $400 or more, yes. No form is required for income to be taxable - the reporting threshold only decides whether the platform sends paperwork." },
   { q: "Do I pay the 15.3% on everything I earned?", a: "No - on your profit after deductions. That is exactly why tracking miles matters: the mileage deduction can erase thousands of dollars of taxable profit." },
   { q: "Why are there two mileage rates for 2026?", a: "The IRS raised the business rate mid-year: 72.5 cents per mile January through June, then 76 cents from July 1. Split your log into two buckets when you file." },
-  { q: "When are quarterly estimated taxes due?", a: "Typically April 15, June 15, September 15 and January 15. If you expect to owe $1,000 or more for the year, plan for these payments.", },
+  { q: "When are quarterly estimated taxes due?", a: "Typically April 15, June 15, September 15 and January 15. If you expect to owe $1,000 or more for the year, plan for these payments." },
 ];
 
 const STATS = [
