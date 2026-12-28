@@ -10,6 +10,7 @@ const ITEMS: Item[] = [
   { id: "mileage", title: "Mileage Deduction Calculator", kind: "Tool", topic: "Mileage", minutes: 2, href: "/#calculator", blurb: "Split your 2026 miles at the mid-year rate change.", learn: ["Your mileage deduction", "The 72.5c / 76c split", "Estimated tax saved"] },
   { id: "mileage-log", title: "Mileage Log", kind: "Tool", topic: "Mileage", minutes: 2, href: "/tools/mileage-log", blurb: "Browser-saved trip log with live deduction and CSV export.", learn: ["Log and edit trips", "Live 2026 split-rate deduction", "Export CSV for tax time"] },
   { id: "pin-studio", title: "Pin Studio", kind: "Tool", topic: "Planning", minutes: 3, href: "/tools/pin-studio", blurb: "Generate Pinterest pins and SEO captions for every page.", learn: ["Design 2:3 pins on a live canvas", "Download PNG pins", "Copy SEO captions"] },
+  { id: "finder", title: "Software Finder Quiz", kind: "Tool", topic: "Software", minutes: 2, href: "/tools/software-finder", blurb: "Four questions to your ideal filing software.", learn: ["Personalized recommendation", "Budget-aware match", "Direct check-price link"] },
   { id: "drivers", title: "Best Tax Software for Uber & DoorDash", kind: "Guide", topic: "Software", minutes: 8, href: "/best/uber-doordash", blurb: "The full 2027 breakdown for gig drivers, with honest trade-offs.", learn: ["Which software fits your budget", "The $400 filing rule", "The mid-year mileage twist"] },
   { id: "ftu-vs-tt", title: "FreeTaxUSA vs TurboTax", kind: "Comparison", topic: "Software", minutes: 6, href: "/compare/freetaxusa-vs-turbotax", blurb: "Is the premium worth it? Same refund, different guidance.", learn: ["Side-by-side features and price", "Why the refund is identical", "Who should pick which"] },
   { id: "tt-review", title: "TurboTax Self-Employed Review", kind: "Review", topic: "Software", minutes: 6, href: "/reviews/turbotax-self-employed", blurb: "What it does well, where it costs you, who should skip it.", learn: ["Strengths and weak points", "The honest cost math", "Cheaper alternatives"] },
@@ -17,9 +18,7 @@ const ITEMS: Item[] = [
   { id: "400", title: "Do I Owe Taxes? The $400 Rule", kind: "Guide", topic: "Basics", minutes: 5, href: "/guides/400-rule-side-hustle-taxes", blurb: "The one number that decides if your side hustle must file.", learn: ["Net vs gross profit", "The two taxes you owe", "What to do next"] },
   { id: "deductions", title: "Gig Worker Deductions Checklist", kind: "Guide", topic: "Deductions", minutes: 7, href: "/guides/gig-worker-deductions-checklist", blurb: "Every deduction you can claim - and what you cannot.", learn: ["The full deduction list", "Non-deductible items", "Record-keeping that sticks"] },
   { id: "quarterly", title: "Quarterly Estimated Taxes", kind: "Guide", topic: "Planning", minutes: 6, href: "/guides/quarterly-estimated-taxes-side-hustle", blurb: "Who pays, the 2027 due dates, and the safe harbor rule.", learn: ["The four due dates", "How much to set aside", "The W-2 shortcut"] },
-  { id: "finder", title: "Software Finder Quiz", kind: "Tool", topic: "Software", minutes: 2, href: "/tools/software-finder", blurb: "Four questions to your ideal filing software.", learn: ["Personalized recommendation", "Budget-aware match", "Direct check-price link"] },
 ];
-
 const KINDS: Array<Kind | "All"> = ["All", "Tool", "Guide", "Comparison", "Review"];
 const TOPICS = ["All topics", "Basics", "Mileage", "Deductions", "Planning", "Software"];
 const SORTS = ["Recommended", "A - Z", "Shortest read"];
