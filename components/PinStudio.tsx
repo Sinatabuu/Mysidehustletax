@@ -13,6 +13,16 @@ const TOPICS = [
   { id: "drivers", label: "Driver Guide", badge: "2027 GUIDE", headline: "Best tax software for Uber & DoorDash drivers.", sub: "The full 2027 breakdown, honest trade-offs", cta: "Read the driver guide", title: "Best tax software for Uber & DoorDash drivers (2027)", desc: "A teacher's plain-English guide to filing gig taxes: which software fits your budget, the mid-year mileage change and the $400 rule.", tags: "#uberdriver #doordash #gigworker #taxsoftware #sidehustle #taxseason #rideshare" },
 ];
 
+const URLS: Record<string, string> = {
+  estimator: "https://mysidehustletax.com/tools/side-hustle-tax-estimator",
+  mileage: "https://mysidehustletax.com/tools/mileage-calculator",
+  "400": "https://mysidehustletax.com/guides/400-rule-side-hustle-taxes",
+  deductions: "https://mysidehustletax.com/guides/gig-worker-deductions-checklist",
+  quarterly: "https://mysidehustletax.com/guides/quarterly-estimated-taxes-side-hustle",
+  cheapest: "https://mysidehustletax.com/guides/cheapest-way-to-file-1099-nec",
+  compare: "https://mysidehustletax.com/compare/freetaxusa-vs-turbotax",
+  drivers: "https://mysidehustletax.com/best/uber-doordash",
+};
 const PALETTES: Record<string, { bg1: string; bg2: string; accent: string; text: string }> = {
   "Purple / Teal": { bg1: "#14124a", bg2: "#2b27ab", accent: "#52c4cf", text: "#ffffff" },
   "Money Green": { bg1: "#032b1f", bg2: "#047857", accent: "#52c4cf", text: "#ffffff" },
