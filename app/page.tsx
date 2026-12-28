@@ -82,6 +82,12 @@ export default function Home() {
               <p className="text-sm font-semibold text-brand-ink">Want the full picture - SE tax, federal, state, and your quarterly set-aside?</p>
               <Link href="/tools/side-hustle-tax-estimator" className="rounded-lg bg-brand-purple px-5 py-2.5 text-sm font-bold text-white transition-all hover:bg-brand-purple-deep">Open the full tax estimator &rarr;</Link>
             </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Link href="/#calculator" className="rounded-xl border border-line bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"><p className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep">Tool</p><p className="mt-1 font-bold text-brand-ink">Mileage Calculator</p></Link>
+              <Link href="/tools/side-hustle-tax-estimator" className="rounded-xl border border-line bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"><p className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep">Tool</p><p className="mt-1 font-bold text-brand-ink">Tax Estimator</p></Link>
+              <Link href="/tools/mileage-log" className="rounded-xl border border-line bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"><p className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep">Tool</p><p className="mt-1 font-bold text-brand-ink">Mileage Log</p></Link>
+              <Link href="/tools/pin-studio" className="rounded-xl border border-line bg-white p-4 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"><p className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep">Tool</p><p className="mt-1 font-bold text-brand-ink">Pin Studio</p></Link>
+            </div>
           </Reveal>
         </div>
       </section>
