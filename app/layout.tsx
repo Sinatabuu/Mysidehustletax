@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import PinItButton from "@/components/PinItButton";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -66,10 +67,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/about" className="text-brand-teal-deep hover:underline">About</Link>
               <Link href="/disclosure" className="text-brand-teal-deep hover:underline">Full disclosure</Link>
               <Link href="/best/uber-doordash" className="text-brand-teal-deep hover:underline">Driver guide</Link>
+              <a href="https://www.pinterest.com/TaxGig/" target="_blank" rel="noopener" className="text-brand-teal-deep hover:underline">Pinterest</a>
             </div>
           </div>
         </footer>
-      </body>
+            <PinItButton />
+    </body>
     </html>
   );
 }
