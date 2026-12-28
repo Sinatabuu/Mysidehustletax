@@ -6,6 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mysidehustletax.com"),
+  other: { "p:domain_verify": "30645d5234afc4a03bf686d34ecbc0e4" },
   title: "GigTaxKit - Tax Tools for Gig Workers & Side Hustlers",
   description:
     "Plain-English tax software comparisons and a live mileage deduction calculator for Uber drivers, DoorDash couriers, freelancers and side hustlers.",
