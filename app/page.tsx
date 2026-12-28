@@ -117,7 +117,7 @@ export default function Home() {
                 <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-teal-deep">2027 comparison</p>
                 <h2 className="mt-2 text-3xl font-extrabold text-brand-ink sm:text-4xl">Four tools. Honest trade-offs.</h2>
               </div>
-              <Link href="/best/uber-doordash" className="font-semibold text-brand-purple underline-offset-4 hover:underline">Read the full driver guide &rarr;</Link>
+              <Link href="/best/uber-doordash" className="font-semibold text-brand-purple underline-offset-4 hover:underline">Read the full driver guide &rarr;</Link> <Link href="/tools/software-finder" className="font-semibold text-brand-teal-deep underline-offset-4 hover:underline">Not sure? Take the 4-question finder &rarr;</Link>
             </div>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {products.map((p) => (

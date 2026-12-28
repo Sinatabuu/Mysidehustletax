@@ -17,6 +17,7 @@ const ITEMS: Item[] = [
   { id: "400", title: "Do I Owe Taxes? The $400 Rule", kind: "Guide", topic: "Basics", minutes: 5, href: "/guides/400-rule-side-hustle-taxes", blurb: "The one number that decides if your side hustle must file.", learn: ["Net vs gross profit", "The two taxes you owe", "What to do next"] },
   { id: "deductions", title: "Gig Worker Deductions Checklist", kind: "Guide", topic: "Deductions", minutes: 7, href: "/guides/gig-worker-deductions-checklist", blurb: "Every deduction you can claim - and what you cannot.", learn: ["The full deduction list", "Non-deductible items", "Record-keeping that sticks"] },
   { id: "quarterly", title: "Quarterly Estimated Taxes", kind: "Guide", topic: "Planning", minutes: 6, href: "/guides/quarterly-estimated-taxes-side-hustle", blurb: "Who pays, the 2027 due dates, and the safe harbor rule.", learn: ["The four due dates", "How much to set aside", "The W-2 shortcut"] },
+  { id: "finder", title: "Software Finder Quiz", kind: "Tool", topic: "Software", minutes: 2, href: "/tools/software-finder", blurb: "Four questions to your ideal filing software.", learn: ["Personalized recommendation", "Budget-aware match", "Direct check-price link"] },
 ];
 
 const KINDS: Array<Kind | "All"> = ["All", "Tool", "Guide", "Comparison", "Review"];
